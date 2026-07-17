@@ -39,7 +39,7 @@ targets:
   dev:
     mode: development
     default: true
-    workspace:
-      # Must be a literal (the CLI resolves auth before variables). Keep this in
-      # sync with workspace_host in variables.yml if you retarget.
-      host: https://e2-demo-west.cloud.databricks.com
+    # No workspace.host here on purpose: the bundle uses the host from the CLI
+    # profile you pass with -p <profile>, so the workspace URL stays out of the
+    # repo. To pin a host instead, add `workspace: { host: https://... }` — it
+    # must be a literal (the CLI resolves auth before variables).

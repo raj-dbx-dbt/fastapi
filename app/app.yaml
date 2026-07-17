@@ -6,7 +6,8 @@ env:
   - name: DATABRICKS_WAREHOUSE_ID
     valueFrom: sql-warehouse
   # Fully-qualified UC table the API reads and writes. The app creates it on
-  # first startup within the granted schema. Keep in sync with variables.yml
-  # (catalog.schema.table_name); app.yaml env values must be literals.
+  # first startup. This MUST be a literal (app.yaml env can't reference bundle
+  # variables), so set it to your <catalog>.<schema>.users and keep it in sync
+  # with variables.yml before deploying.
   - name: USERS_TABLE
-    value: "users.rajeev_buggaveeti.users"
+    value: "main.default.users"

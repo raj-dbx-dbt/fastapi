@@ -8,8 +8,8 @@ table if missing, seeds it if empty — see app/src/bootstrap.py), so a fresh
 Use this script only to force a hard reset back to the seed state (drops the
 table and recreates it), or to seed from your laptop before deploying:
 
-    python3 setup/seed.py --profile e2-demo-west            # reset + seed
-    python3 setup/seed.py --profile e2-demo-west --warehouse <id>
+    python3 setup/seed.py --profile <profile-name>            # reset + seed
+    python3 setup/seed.py --profile <profile-name> --warehouse <id>
 
 It reuses the app's bootstrap logic and SEED_ROWS, so there's a single source
 of truth for the sample data. Target table/warehouse come from variables.yml.
@@ -28,9 +28,20 @@ sys.path.insert(0, os.path.join(ROOT, "app"))
 
 
 def load_vars() -> dict:
+    """Read variables.yml defaults, then let BUNDLE_VAR_<name> env vars win.
+
+    This mirrors how the Databricks bundle resolves variables, so the same
+    .env exports drive both `setup/seed.py` and `databricks bundle deploy` —
+    real ids never have to be committed to variables.yml.
+    """
     with open(os.path.join(ROOT, "variables.yml")) as f:
         raw = yaml.safe_load(f)
-    return {k: v.get("default") for k, v in raw.get("variables", {}).items()}
+    values = {k: v.get("default") for k, v in raw.get("variables", {}).items()}
+    for k in values:
+        override = os.environ.get(f"BUNDLE_VAR_{k}")
+        if override:
+            values[k] = override
+    return values
 
 
 def main() -> int:

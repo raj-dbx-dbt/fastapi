@@ -1,27 +1,28 @@
 # ─────────────────────────────────────────────────────────────────────────────
 # EDIT THIS FILE to retarget the solution to your own workspace / catalog.
-# These are the only values a new adopter should need to change. Everything in
-# databricks.yml and app.yaml derives from them.
+# These are the only values a new adopter should need to change.
+#
+# The committed values are PLACEHOLDERS. Set your real values one of two ways:
+#   1. Edit the `default:` values below directly, OR
+#   2. Leave the placeholders and override per-run without committing secrets:
+#        export BUNDLE_VAR_warehouse_id=<your-warehouse-id>
+#        export BUNDLE_VAR_catalog=<your-catalog>
+#        export BUNDLE_VAR_schema=<your-schema>
+#      (setup/seed.py + the deploy commands pick these up automatically.)
+# Copy .env.example to .env to keep those exports in one gitignored place.
 # ─────────────────────────────────────────────────────────────────────────────
 variables:
-  # NOTE: the workspace host also appears literally under targets.dev.workspace
-  # in databricks.yml — the CLI resolves auth before variables, so it can't be a
-  # ${var...} there. Keep the two in sync when you retarget.
-  workspace_host:
-    description: "Databricks workspace URL (informational; mirror it in databricks.yml)."
-    default: "https://e2-demo-west.cloud.databricks.com"
-
   warehouse_id:
     description: "SQL warehouse the app runs its CRUD statements against."
-    default: "75fd8278393d07eb"
+    default: "<your-warehouse-id>"
 
   catalog:
     description: "Unity Catalog catalog holding the users table."
-    default: "users"
+    default: "main"
 
   schema:
     description: "Schema (database) holding the users table."
-    default: "rajeev_buggaveeti"
+    default: "default"
 
   table_name:
     description: "Table name. Full name resolves to <catalog>.<schema>.<table_name>."

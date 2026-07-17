@@ -1,4 +1,4 @@
-"""FastAPI CRUD service over users.rajeev_buggaveeti.users.
+"""FastAPI CRUD service over the Unity Catalog users table.
 
 Endpoints:
     GET    /healthz            liveness/readiness probe
@@ -50,7 +50,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Users API",
     version="1.0.0",
-    summary="CRUD over the users.rajeev_buggaveeti.users Delta table.",
+    summary="CRUD over the Unity Catalog users Delta table.",
     description=(
         "A FastAPI + Pydantic service that reads, creates, updates, and deletes "
         "rows in Unity Catalog via the SQL Statement Execution API."
