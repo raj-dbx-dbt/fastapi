@@ -1,0 +1,45 @@
+bundle:
+  name: users-api
+
+# ─────────────────────────────────────────────────────────────────────────────
+# users-api — a FastAPI + Pydantic CRUD service over a Unity Catalog users
+# table, deployed as a Databricks App.
+#
+# All tunable values live in variables.yml — edit that file, not this one, to
+# point the solution at your own workspace / catalog / schema / warehouse.
+# ─────────────────────────────────────────────────────────────────────────────
+include:
+  - variables.yml
+
+resources:
+  apps:
+    users_api:
+      name: users-api
+      description: "FastAPI CRUD service over the Unity Catalog users table"
+      source_code_path: ./app
+      resources:
+        - name: sql-warehouse
+          description: "SQL warehouse for the CRUD statements. Bundle auto-grants CAN_USE."
+          sql_warehouse:
+            id: ${var.warehouse_id}
+            permission: CAN_USE
+        # Read/write grant on the table so the app can seed and serve CRUD.
+        # (App resource grants only support TABLE/VOLUME/etc., not SCHEMA, so
+        # schema-level CREATE can't be granted here — the table must pre-exist;
+        # setup/seed.py creates it once. On startup the app then seeds it if
+        # empty via app/src/bootstrap.py — see README "First-time setup".)
+        - name: users-table
+          description: "UC table the API reads and writes. Bundle auto-grants MODIFY."
+          uc_securable:
+            securable_full_name: ${var.catalog}.${var.schema}.${var.table_name}
+            securable_type: TABLE
+            permission: MODIFY
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      # Must be a literal (the CLI resolves auth before variables). Keep this in
+      # sync with workspace_host in variables.yml if you retarget.
+      host: https://e2-demo-west.cloud.databricks.com

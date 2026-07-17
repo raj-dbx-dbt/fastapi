@@ -1,0 +1,28 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# EDIT THIS FILE to retarget the solution to your own workspace / catalog.
+# These are the only values a new adopter should need to change. Everything in
+# databricks.yml and app.yaml derives from them.
+# ─────────────────────────────────────────────────────────────────────────────
+variables:
+  # NOTE: the workspace host also appears literally under targets.dev.workspace
+  # in databricks.yml — the CLI resolves auth before variables, so it can't be a
+  # ${var...} there. Keep the two in sync when you retarget.
+  workspace_host:
+    description: "Databricks workspace URL (informational; mirror it in databricks.yml)."
+    default: "https://e2-demo-west.cloud.databricks.com"
+
+  warehouse_id:
+    description: "SQL warehouse the app runs its CRUD statements against."
+    default: "75fd8278393d07eb"
+
+  catalog:
+    description: "Unity Catalog catalog holding the users table."
+    default: "users"
+
+  schema:
+    description: "Schema (database) holding the users table."
+    default: "rajeev_buggaveeti"
+
+  table_name:
+    description: "Table name. Full name resolves to <catalog>.<schema>.<table_name>."
+    default: "users"

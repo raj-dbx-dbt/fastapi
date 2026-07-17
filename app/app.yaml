@@ -1,0 +1,12 @@
+command: ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+env:
+  # SQL warehouse the CRUD statements run against. Bundle resolves the id and
+  # auto-grants the app's service principal CAN_USE.
+  - name: DATABRICKS_WAREHOUSE_ID
+    valueFrom: sql-warehouse
+  # Fully-qualified UC table the API reads and writes. The app creates it on
+  # first startup within the granted schema. Keep in sync with variables.yml
+  # (catalog.schema.table_name); app.yaml env values must be literals.
+  - name: USERS_TABLE
+    value: "users.rajeev_buggaveeti.users"
